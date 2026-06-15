@@ -1,0 +1,178 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqcrvj5p8e3g7"]
+
+[ext_resource type="Script" path="res://scenes/emprestimos.gd" id="1_loans"]
+[ext_resource type="PackedScene" uid="uid://bqcrvj5p8e2g4" path="res://components/input_field.tscn" id="2_input"]
+
+[node name="Emprestimos" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("1_loans")
+
+[node name="HSplit" type="HSplitContainer" parent="."]
+layout_mode = 2
+split_offset = 350
+
+[node name="FormPanel" type="PanelContainer" parent="HSplit"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HSplit/FormPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LabelTitulo" type="Label" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Dados do Empréstimo"
+
+[node name="InputValorEmp" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Valor Total (€):"
+default_value = 150000.0
+
+[node name="InputTaxaEmp" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Taxa de Juro (%):"
+default_value = 3.5
+
+[node name="HBoxDuracao" type="HBoxContainer" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="HSplit/FormPanel/VBox/HBoxDuracao"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Tipo Duração:"
+
+[node name="OptDuracaoTipo" type="OptionButton" parent="HSplit/FormPanel/VBox/HBoxDuracao"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+
+[node name="InputDuracaoEmp" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Duração:"
+default_value = 30.0
+
+[node name="InputEntradaEmp" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Entrada Inicial (€):"
+default_value = 30000.0
+
+[node name="HSeparator" type="HSeparator" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+
+[node name="LabelComparacao" type="Label" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Parâmetros do Cenário B (Investir)"
+
+[node name="InputTaxaInv" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Retorno Estimado (%):"
+default_value = 7.0
+
+[node name="InputImpostoInv" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Impostos Retidos (%):"
+default_value = 28.0
+
+[node name="ResultPanel" type="PanelContainer" parent="HSplit"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HSplit/ResultPanel"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="LabelTitulo" type="Label" parent="HSplit/ResultPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Resultados da Simulação"
+
+[node name="Grid" type="GridContainer" parent="HSplit/ResultPanel/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Label1" type="Label" parent="HSplit/ResultPanel/VBox/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Prestação Mensal:"
+
+[node name="LblPrestacao" type="Label" parent="HSplit/ResultPanel/VBox/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "€0,00"
+
+[node name="Label2" type="Label" parent="HSplit/ResultPanel/VBox/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Total Pago (empréstimo + entrada):"
+
+[node name="LblTotalPago" type="Label" parent="HSplit/ResultPanel/VBox/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "€0,00"
+
+[node name="Label3" type="Label" parent="HSplit/ResultPanel/VBox/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Total Juros Pagos:"
+
+[node name="LblJurosPagos" type="Label" parent="HSplit/ResultPanel/VBox/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "€0,00"
+
+[node name="HSeparator" type="HSeparator" parent="HSplit/ResultPanel/VBox"]
+layout_mode = 2
+
+[node name="LabelResultados" type="Label" parent="HSplit/ResultPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Comparação de Cenários"
+
+[node name="GridComparacao" type="GridContainer" parent="HSplit/ResultPanel/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="LabelA" type="Label" parent="HSplit/ResultPanel/VBox/GridComparacao"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Cenário A (Pagar a pronto):"
+
+[node name="LblCenarioA" type="Label" parent="HSplit/ResultPanel/VBox/GridComparacao"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "€0,00"
+
+[node name="LabelB" type="Label" parent="HSplit/ResultPanel/VBox/GridComparacao"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Cenário B (Investir + Empréstimo):"
+
+[node name="LblCenarioB" type="Label" parent="HSplit/ResultPanel/VBox/GridComparacao"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "€0,00"
+
+[node name="PanelVeredict" type="PanelContainer" parent="HSplit/ResultPanel/VBox"]
+layout_mode = 2
+
+[node name="LblVeredict" type="Label" parent="HSplit/ResultPanel/VBox/PanelVeredict"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Resultado..."
+horizontal_alignment = 1

@@ -1,0 +1,189 @@
+Cria uma aplicação moderna de gestão de investimentos e empréstimos em Godot 4, compatível com Windows, Linux, Android e iOS.
+
+Objetivo:
+Permitir simular investimentos, juros compostos, inflação, impostos, empréstimos e comparar múltiplos cenários através de gráficos interativos.
+
+FUNCIONALIDADES PRINCIPAIS
+
+1. INVESTIMENTO
+- Valor inicial.
+- Contribuição mensal.
+- Contribuições extraordinárias opcionais.
+- Taxa de juro anual configurável.
+- Período em anos ou meses.
+- Capitalização mensal.
+- Possibilidade de alterar a taxa ao longo do tempo.
+
+2. IMPOSTOS
+- Percentagem configurável.
+- Mostrar:
+  - lucro bruto.
+  - imposto pago.
+  - lucro líquido.
+  - valor final líquido.
+
+3. INFLAÇÃO
+- Taxa configurável.
+- Mostrar:
+  - valor nominal.
+  - valor real após inflação.
+
+4. SEPARAÇÃO DE VALORES
+Mostrar sempre:
+
+Capital Investido
+- valor inicial.
+- depósitos mensais.
+- depósitos extra.
+- total investido.
+
+Lucro
+- juros gerados.
+- juros líquidos.
+- juros após impostos.
+
+Património
+- valor total.
+- valor real.
+- valor líquido.
+
+5. RENDIMENTO PASSIVO
+Mostrar:
+
+- rendimento diário.
+- rendimento semanal.
+- rendimento mensal.
+- rendimento anual.
+
+Mostrar:
+- rendimento atual.
+- rendimento daqui a 1 ano.
+- rendimento daqui a 5 anos.
+- rendimento daqui a 10 anos.
+
+6. EVOLUÇÃO DOS GANHOS
+Mostrar como o rendimento cresce:
+
+Exemplo:
+Hoje: €0.23/dia
+Ano 1: €0.24/dia
+Ano 2: €0.28/dia
+Ano 5: €0.45/dia
+Ano 10: €0.90/dia
+
+Criar gráfico específico para isto.
+
+7. EMPRÉSTIMOS
+Campos:
+- valor do empréstimo.
+- taxa de juro.
+- duração.
+- entrada inicial.
+
+Calcular:
+- prestação mensal.
+- total pago.
+- juros pagos.
+
+Comparar:
+
+Cenário A:
+Pagar a pronto.
+
+Cenário B:
+Investir o dinheiro e fazer empréstimo.
+
+Mostrar:
+"Compensa investir"
+ou
+"Compensa pagar a pronto"
+
+com diferença exata em euros.
+
+8. COMPARAÇÃO DE CENÁRIOS
+
+Permitir guardar cenários.
+
+Exemplos:
+- ETF 8%
+- ETF 10%
+- Poupança 3%
+- Imobiliário 6%
+
+Mostrar todos os cenários no mesmo gráfico.
+
+9. GRÁFICOS
+
+Gráfico principal:
+- capital investido.
+- juros.
+- valor total.
+- valor líquido.
+- valor real.
+
+Gráfico de rendimentos:
+- ganhos diários.
+- ganhos mensais.
+- ganhos anuais.
+
+Permitir:
+- zoom.
+- arrastar.
+- selecionar intervalo.
+- esconder linhas.
+- mostrar linhas.
+
+10. DASHBOARD
+
+Cartões grandes e modernos:
+
+- Valor Total.
+- Total Investido.
+- Juros Gerados.
+- Lucro Líquido.
+- Impostos Pagos.
+- Rendimento Diário.
+- Rendimento Mensal.
+- Rendimento Anual.
+
+11. MOBILE
+
+Interface responsiva.
+
+Funcionar:
+- PC.
+- Tablet.
+- Android.
+- iPhone.
+
+Layout adaptativo.
+
+12. EXTRA
+
+Adicionar:
+
+- modo claro e escuro.
+- exportar PDF.
+- exportar Excel.
+- guardar projetos.
+- carregar projetos.
+- histórico de simulações.
+- favoritos.
+- objetivo financeiro.
+- previsão de data para atingir objetivo.
+- calculadora de dividendos.
+- calculadora de crescimento salarial.
+
+DESIGN
+
+Estilo:
+- moderno.
+- profissional.
+- semelhante a aplicações financeiras premium.
+- animações suaves.
+- gráficos interativos.
+- interface intuitiva.
+- otimizada para toque e rato.
+
+Usar Godot 4 e GDScript.
+Estruturar o projeto de forma modular e fácil de expandir.

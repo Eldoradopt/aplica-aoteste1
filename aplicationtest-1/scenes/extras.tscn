@@ -1,0 +1,176 @@
+[gd_scene format=3 uid="uid://bqcrvj5p8e3ha"]
+
+[ext_resource type="Script" path="res://scenes/extras.gd" id="1_extr"]
+[ext_resource type="PackedScene" uid="uid://bqcrvj5p8e2g4" path="res://components/input_field.tscn" id="2_input"]
+
+[node name="Extras" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("1_extr")
+
+[node name="HSplit" type="HSplitContainer" parent="."]
+layout_mode = 2
+split_offset = 380
+
+[node name="FormPanel" type="PanelContainer" parent="HSplit"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HSplit/FormPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LabelTitulo" type="Label" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Calculadoras Auxiliares"
+
+[node name="LabelObj" type="Label" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "1. Previsão de Objetivo Financeiro"
+
+[node name="InputObjAlvo" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Objetivo (€):"
+default_value = 100000.0
+
+[node name="InputObjInicial" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Inicial (€):"
+default_value = 5000.0
+
+[node name="InputObjMensal" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Mensal (€):"
+default_value = 300.0
+
+[node name="InputObjTaxa" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Taxa Anual (%):"
+default_value = 8.0
+
+[node name="PanelObj" type="PanelContainer" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+
+[node name="LblObjResultado" type="Label" parent="HSplit/FormPanel/VBox/PanelObj"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Calculando..."
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+
+[node name="LabelDiv" type="Label" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "2. Calculadora de Dividendos"
+
+[node name="InputDivCarteira" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Carteira (€):"
+default_value = 50000.0
+
+[node name="InputDivYield" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Dividend Yield (%):"
+default_value = 4.5
+
+[node name="InputDivImposto" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Imposto (%):"
+default_value = 28.0
+
+[node name="PanelDiv" type="PanelContainer" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+
+[node name="LblDivResultado" type="Label" parent="HSplit/FormPanel/VBox/PanelDiv"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Calculando..."
+autowrap_mode = 3
+
+[node name="VisualPanel" type="PanelContainer" parent="HSplit"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HSplit/VisualPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LabelTitulo" type="Label" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Salários e Histórico"
+
+[node name="LabelSal" type="Label" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "3. Crescimento Salarial Estimado"
+
+[node name="GridSal" type="GridContainer" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 5
+columns = 2
+
+[node name="InputSalAtual" parent="HSplit/VisualPanel/VBox/GridSal" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Atual (€):"
+default_value = 1500.0
+
+[node name="InputSalCresc" parent="HSplit/VisualPanel/VBox/GridSal" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Aumento Anual (%):"
+default_value = 3.5
+
+[node name="InputSalAnos" parent="HSplit/VisualPanel/VBox/GridSal" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Duração (Anos):"
+default_value = 10.0
+
+[node name="InputSalInflacao" parent="HSplit/VisualPanel/VBox/GridSal" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Inflação Média (%):"
+default_value = 2.0
+
+[node name="TreeSalario" type="Tree" parent="HSplit/VisualPanel/VBox"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+
+[node name="HSeparator" type="HSeparator" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+
+[node name="LabelHist" type="Label" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "4. Histórico de Simulações Recentes"
+
+[node name="ListHistorico" type="ItemList" parent="HSplit/VisualPanel/VBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+
+[node name="HBoxHist" type="HBoxContainer" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BtnCarregarHist" type="Button" parent="HSplit/VisualPanel/VBox/HBoxHist"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Carregar Simulação"
+
+[node name="BtnFavorito" type="Button" parent="HSplit/VisualPanel/VBox/HBoxHist"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Favorito (Sim / Não)"

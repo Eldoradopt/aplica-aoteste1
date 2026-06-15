@@ -1,0 +1,195 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqcrvj5p8e3g6"]
+
+[ext_resource type="Script" path="res://scenes/investimento.gd" id="1_invst"]
+[ext_resource type="PackedScene" uid="uid://bqcrvj5p8e2g4" path="res://components/input_field.tscn" id="2_input"]
+
+[node name="Investimento" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("1_invst")
+
+[node name="HSplit" type="HSplitContainer" parent="."]
+layout_mode = 2
+split_offset = 350
+
+[node name="FormPanel" type="PanelContainer" parent="HSplit"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HSplit/FormPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LabelTitulo" type="Label" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Configuração do Investimento"
+
+[node name="InputCapInicial" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Capital Inicial (€):"
+default_value = 10000.0
+
+[node name="InputMensal" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Depósito Mensal (€):"
+default_value = 200.0
+
+[node name="InputTaxaJuro" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Taxa de Juro Anual (%):"
+default_value = 8.0
+
+[node name="HBoxPeriodo" type="HBoxContainer" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="HSplit/FormPanel/VBox/HBoxPeriodo"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Período:"
+
+[node name="OptPeriodoTipo" type="OptionButton" parent="HSplit/FormPanel/VBox/HBoxPeriodo"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+
+[node name="InputPeriodo" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Duração:"
+default_value = 10.0
+
+[node name="InputImposto" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Impostos (%):"
+default_value = 28.0
+
+[node name="InputInflacao" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
+layout_mode = 2
+label_text = "Taxa de Inflação (%):"
+default_value = 2.0
+
+[node name="HSeparator" type="HSeparator" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+
+[node name="LabelExtra" type="Label" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Depósitos Extraordinários:"
+
+[node name="HBoxExtra" type="HBoxContainer" parent="HSplit/FormPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="InputExtraMes" parent="HSplit/FormPanel/VBox/HBoxExtra" instance=ExtResource("2_input")]
+layout_mode = 2
+size_flags_horizontal = 3
+label_text = "Mês:"
+default_value = 12.0
+
+[node name="InputExtraValor" parent="HSplit/FormPanel/VBox/HBoxExtra" instance=ExtResource("2_input")]
+layout_mode = 2
+size_flags_horizontal = 3
+label_text = "Valor (€):"
+default_value = 1000.0
+
+[node name="BtnAddExtra" type="Button" parent="HSplit/FormPanel/VBox/HBoxExtra"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "+"
+
+[node name="ListDepositosExtra" type="ItemList" parent="HSplit/FormPanel/VBox"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="VisualPanel" type="PanelContainer" parent="HSplit"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="HSplit/VisualPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LabelTitulo" type="Label" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Gráfico da Simulação"
+
+[node name="HBoxVisibilidade" type="HBoxContainer" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="CheckTotal" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.423529, 0.388235, 1, 1)
+theme_override_font_sizes/font_size = 11
+button_pressed = true
+text = "Valor Total"
+
+[node name="CheckCapital" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.298039, 0.686275, 0.313726, 1)
+theme_override_font_sizes/font_size = 11
+button_pressed = true
+text = "Cap. Investido"
+
+[node name="CheckJuros" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.717647, 0.0117647, 1)
+theme_override_font_sizes/font_size = 11
+button_pressed = true
+text = "Juros Gerados"
+
+[node name="CheckLiquido" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.129412, 0.588235, 0.952941, 1)
+theme_override_font_sizes/font_size = 11
+button_pressed = true
+text = "Líquido"
+
+[node name="CheckReal" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.956863, 0.262745, 0.211765, 1)
+theme_override_font_sizes/font_size = 11
+button_pressed = true
+text = "Valor Real (Inflação)"
+
+[node name="PanelGrafico" type="PanelContainer" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LabelHist" type="Label" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Evolução do Rendimento Passivo (Tabela Anual)"
+
+[node name="TreeHistorico" type="Tree" parent="HSplit/VisualPanel/VBox"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+
+[node name="HBoxAcoes" type="HBoxContainer" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="BtnExportCSV" type="Button" parent="HSplit/VisualPanel/VBox/HBoxAcoes"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Exportar CSV"
+
+[node name="LabelStatusExport" type="Label" parent="HSplit/VisualPanel/VBox/HBoxAcoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+vertical_alignment = 1

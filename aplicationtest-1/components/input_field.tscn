@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://bqcrvj5p8e2g4"]
+
+[ext_resource type="Script" path="res://components/input_field.gd" id="1_2b3c"]
+
+[node name="InputField" type="HBoxContainer"]
+offset_right = 300.0
+offset_bottom = 35.0
+theme_override_constants/separation = 10
+alignment = 1
+script = ExtResource("1_2b3c")
+
+[node name="Label" type="Label" parent="."]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Rótulo:"
+vertical_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="."]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "1000"
+alignment = 1
+caret_blink = true

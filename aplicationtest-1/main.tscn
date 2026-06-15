@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bqcrvj5p8e3g1"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bqcrvj5p8e3g5" path="res://scenes/dashboard.tscn" id="2_dash"]
+[ext_resource type="PackedScene" uid="uid://bqcrvj5p8e3g6" path="res://scenes/investimento.tscn" id="3_inv"]
+[ext_resource type="PackedScene" uid="uid://bqcrvj5p8e3g7" path="res://scenes/emprestimos.tscn" id="4_loans"]
+[ext_resource type="PackedScene" uid="uid://bqcrvj5p8e3g8" path="res://scenes/cenarios.tscn" id="5_scen"]
+[ext_resource type="PackedScene" uid="uid://bqcrvj5p8e3g9" path="res://scenes/extras.tscn" id="6_extra"]
+
+[node name="Main" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="HeaderPanel" type="PanelContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="VBox/HeaderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="LabelLogo" type="Label" parent="VBox/HeaderPanel/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Antigravity Finance Pro"
+
+[node name="VSeparator" type="VSeparator" parent="VBox/HeaderPanel/HBox"]
+layout_mode = 2
+
+[node name="BtnSalvarProj" type="Button" parent="VBox/HeaderPanel/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Guardar Simulação"
+
+[node name="BtnCarregarProj" type="Button" parent="VBox/HeaderPanel/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Carregar Simulação"
+
+[node name="Spacer" type="Control" parent="VBox/HeaderPanel/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnTema" type="Button" parent="VBox/HeaderPanel/HBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Modo Claro"
+
+[node name="TabContainer" type="TabContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+current_tab = 0
+
+[node name="Dashboard" parent="VBox/TabContainer" instance=ExtResource("2_dash")]
+layout_mode = 2
+
+[node name="Investimento" parent="VBox/TabContainer" instance=ExtResource("3_inv")]
+visible = false
+layout_mode = 2
+
+[node name="Emprestimos" parent="VBox/TabContainer" instance=ExtResource("4_loans")]
+visible = false
+layout_mode = 2
+
+[node name="Cenarios" parent="VBox/TabContainer" instance=ExtResource("5_scen")]
+visible = false
+layout_mode = 2
+
+[node name="Extras" parent="VBox/TabContainer" instance=ExtResource("6_extra")]
+visible = false
+layout_mode = 2
