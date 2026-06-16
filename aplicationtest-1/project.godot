@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="aplicationtest1"
+run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
-run/main_scene="res://main.tscn"
 
 [autoload]
 
 ThemeManager="*res://scripts/theme_manager.gd"
+StorageManager="*res://scripts/storage.gd"
 
 [physics]
 
@@ -28,4 +29,3 @@ ThemeManager="*res://scripts/theme_manager.gd"
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-

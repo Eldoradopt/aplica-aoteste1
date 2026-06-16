@@ -296,22 +296,20 @@ static func calcular_objetivo(
 		return {"atingivel": false, "meses": -1, "anos": -1, "data": "Não atingível"}
 
 	var data_atual = Time.get_datetime_dict_from_system()
-	var ano_alvo = data_atual["year"] + int(meses / 12)
-	var mes_alvo = data_atual["month"] + (meses % 12)
-	if mes_alvo > 12:
-		mes_alvo -= 12
-		ano_alvo += 1
+	var mes_total  = data_atual["month"] - 1 + meses   # 0-indexed months
+	var ano_alvo   = data_atual["year"] + int(mes_total / 12)
+	var mes_alvo   = (mes_total % 12) + 1              # back to 1-indexed
 
 	var meses_names = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"]
 	var data_str = "%s %d" % [meses_names[mes_alvo - 1], ano_alvo]
 
 	return {
-		"atingivel": true,
-		"meses": meses,
-		"anos": int(meses / 12),
-		"meses_restantes": meses % 12,
-		"data": data_str,
-		"saldo_final": saldo
+		"atingivel":        true,
+		"meses":            meses,
+		"anos":             int(meses / 12),
+		"meses_restantes":  meses % 12,
+		"data":             data_str,
+		"saldo_final":      saldo
 	}
 
 

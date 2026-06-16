@@ -9,15 +9,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 script = ExtResource("1_invst")
 
 [node name="HSplit" type="HSplitContainer" parent="."]
 layout_mode = 2
-split_offset = 350
+split_offset = 340
+theme_override_constants/separation = 12
 
 [node name="FormPanel" type="PanelContainer" parent="HSplit"]
 custom_minimum_size = Vector2(300, 0)
@@ -25,11 +26,11 @@ layout_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="HSplit/FormPanel"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="LabelTitulo" type="Label" parent="HSplit/FormPanel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Configuração do Investimento"
 
 [node name="InputCapInicial" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
@@ -46,13 +47,14 @@ default_value = 200.0
 layout_mode = 2
 label_text = "Taxa de Juro Anual (%):"
 default_value = 8.0
+max_value = 100.0
 
 [node name="HBoxPeriodo" type="HBoxContainer" parent="HSplit/FormPanel/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="Label" type="Label" parent="HSplit/FormPanel/VBox/HBoxPeriodo"]
-custom_minimum_size = Vector2(120, 0)
+custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
 text = "Período:"
@@ -66,23 +68,26 @@ theme_override_font_sizes/font_size = 13
 layout_mode = 2
 label_text = "Duração:"
 default_value = 10.0
+max_value = 100.0
 
 [node name="InputImposto" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
 layout_mode = 2
 label_text = "Impostos (%):"
 default_value = 28.0
+max_value = 100.0
 
 [node name="InputInflacao" parent="HSplit/FormPanel/VBox" instance=ExtResource("2_input")]
 layout_mode = 2
 label_text = "Taxa de Inflação (%):"
 default_value = 2.0
+max_value = 50.0
 
 [node name="HSeparator" type="HSeparator" parent="HSplit/FormPanel/VBox"]
 layout_mode = 2
 
 [node name="LabelExtra" type="Label" parent="HSplit/FormPanel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "Depósitos Extraordinários:"
 
 [node name="HBoxExtra" type="HBoxContainer" parent="HSplit/FormPanel/VBox"]
@@ -102,94 +107,103 @@ label_text = "Valor (€):"
 default_value = 1000.0
 
 [node name="BtnAddExtra" type="Button" parent="HSplit/FormPanel/VBox/HBoxExtra"]
-custom_minimum_size = Vector2(40, 0)
+custom_minimum_size = Vector2(36, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 text = "+"
 
 [node name="ListDepositosExtra" type="ItemList" parent="HSplit/FormPanel/VBox"]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 
 [node name="VisualPanel" type="PanelContainer" parent="HSplit"]
 layout_mode = 2
 
 [node name="VBox" type="VBoxContainer" parent="HSplit/VisualPanel"]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
 [node name="LabelTitulo" type="Label" parent="HSplit/VisualPanel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 17
 text = "Gráfico da Simulação"
 
 [node name="HBoxVisibilidade" type="HBoxContainer" parent="HSplit/VisualPanel/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 12
 alignment = 1
 
 [node name="CheckTotal" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.423529, 0.388235, 1, 1)
+theme_override_colors/font_color = Color(0.486275, 0.435294, 0.988235, 1)
 theme_override_font_sizes/font_size = 11
 button_pressed = true
-text = "Valor Total"
+text = "Total"
 
 [node name="CheckCapital" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.298039, 0.686275, 0.313726, 1)
+theme_override_colors/font_color = Color(0.0, 0.901961, 0.462745, 1)
 theme_override_font_sizes/font_size = 11
 button_pressed = true
-text = "Cap. Investido"
+text = "Capital"
 
 [node name="CheckJuros" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.717647, 0.0117647, 1)
+theme_override_colors/font_color = Color(1.0, 0.670588, 0.25098, 1)
 theme_override_font_sizes/font_size = 11
 button_pressed = true
-text = "Juros Gerados"
+text = "Juros"
 
 [node name="CheckLiquido" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.129412, 0.588235, 0.952941, 1)
+theme_override_colors/font_color = Color(0.160784, 0.713726, 0.964706, 1)
 theme_override_font_sizes/font_size = 11
 button_pressed = true
 text = "Líquido"
 
 [node name="CheckReal" type="CheckBox" parent="HSplit/VisualPanel/VBox/HBoxVisibilidade"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.956863, 0.262745, 0.211765, 1)
+theme_override_colors/font_color = Color(1.0, 0.321569, 0.321569, 1)
 theme_override_font_sizes/font_size = 11
 button_pressed = true
-text = "Valor Real (Inflação)"
+text = "Real"
 
 [node name="PanelGrafico" type="PanelContainer" parent="HSplit/VisualPanel/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="PanelProjecao" type="PanelContainer" parent="HSplit/VisualPanel/VBox"]
+layout_mode = 2
+
+[node name="LblProjecao" type="Label" parent="HSplit/VisualPanel/VBox/PanelProjecao"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Calculando projeção..."
+autowrap_mode = 3
+
 [node name="LabelHist" type="Label" parent="HSplit/VisualPanel/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "Evolução do Rendimento Passivo (Tabela Anual)"
+theme_override_font_sizes/font_size = 13
+text = "Evolução Anual do Rendimento Passivo"
 
 [node name="TreeHistorico" type="Tree" parent="HSplit/VisualPanel/VBox"]
-custom_minimum_size = Vector2(0, 150)
+custom_minimum_size = Vector2(0, 140)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 
 [node name="HBoxAcoes" type="HBoxContainer" parent="HSplit/VisualPanel/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 12
 
 [node name="BtnExportCSV" type="Button" parent="HSplit/VisualPanel/VBox/HBoxAcoes"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "Exportar CSV"
+theme_override_font_sizes/font_size = 12
+text = "📥 Exportar CSV"
 
 [node name="LabelStatusExport" type="Label" parent="HSplit/VisualPanel/VBox/HBoxAcoes"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 10
 vertical_alignment = 1
